@@ -349,4 +349,33 @@ $('#lkf').onclick=()=>{if(!fgt){fgt=1;$('#lkm').textContent='Ini menghapus SEMUA
 ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,bump,{passive:true}));
 lbl();all();route();
 if(window.crypto&&crypto.subtle)lockUI();else{document.body.classList.remove('lk');$('#lock').hidden=true}
-</script></body></html>
+</script><script>
+(()=>{const U='dompet-url',D='dompet-del',g=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const dr=document.getElementById('dr');dr.style.overflowY='auto';
+dr.insertAdjacentHTML('beforeend','<div class="bgs"><div class="mu">Sinkron 2 HP</div><input id="su" placeholder="Tempel URL /exec" style="margin:8px 0"><button class="ghost" id="sb" style="width:100%">Simpan &amp; sinkron</button><div class="mu" id="sm" style="margin-top:6px">Belum tersambung</div></div>');
+const inp=document.getElementById('su'),msg=document.getElementById('sm');inp.value=localStorage.getItem(U)||'';
+const fk=e=>[e.d,e.t,e.odo,e.pay].join('|'),sk=e=>[e.d,e.t,e.odo,e.item,e.cost].join('|');
+const uni=(a,b,k)=>{const m=new Map();a.concat(b).forEach(e=>m.set(k(e),e));return[...m.values()]};
+let busy=false;
+async function sync(){const url=localStorage.getItem(U);if(!url||busy)return;busy=true;
+try{const m=g('mt3')||{};
+const res=await fetch(url,{method:'POST',body:JSON.stringify({tx:S.tx,del:g(D)||[],fuel:m.fuel||[],svc:m.svc||[]})});
+const r=await res.json();if(!r.ok)throw 0;
+const del=new Set(r.del.concat(g(D)||[]).map(String));localStorage.setItem(D,JSON.stringify([...del]));
+const tx=uni(r.tx,S.tx,x=>String(x.id)).filter(x=>!del.has(String(x.id)));
+const sig=a=>a.map(x=>String(x.id)).sort().join();
+if(sig(tx)!==sig(S.tx)){S.tx=tx;all()}
+const n=g('mt3'),fuel=uni(r.fuel,(n&&n.fuel)||[],fk),svc=uni(r.svc,(n&&n.svc)||[],sk);
+if(fuel.length!==((n&&n.fuel)||[]).length||svc.length!==((n&&n.svc)||[]).length){
+const base=n||{cfg:{price:10000,plate:'D 3979 UFG',bike:'NMAX 155',u1:'Ivan',u2:'Mona',url:''}};
+localStorage.setItem('mt3',JSON.stringify({...base,fuel,svc}));all();
+mLoaded=false;document.getElementById('mfr').removeAttribute('srcdoc');if(location.hash=='#motor')loadMotor()}
+msg.textContent='Tersinkron '+new Date().toLocaleTimeString('id-ID')}
+catch(e){msg.textContent='Gagal sinkron. Cek internet dan URL.'}busy=false}
+document.addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.id;if(id){const d=g(D)||[];d.push(id);localStorage.setItem(D,JSON.stringify(d));setTimeout(sync,300)}},true);
+document.getElementById('sb').onclick=()=>{localStorage.setItem(U,inp.value.trim());msg.textContent='Menyambung...';sync()};
+document.getElementById('lkf').addEventListener('click',()=>setTimeout(()=>{if(!localStorage.getItem('dompet-pin')){localStorage.removeItem(U);localStorage.removeItem(D);inp.value=''}},0));
+setInterval(()=>{if(!document.hidden)sync()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});sync();
+})();
+</script>
+</body></html>
