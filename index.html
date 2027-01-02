@@ -393,4 +393,29 @@ document.getElementById('lkn').onclick=()=>{ localStorage.removeItem(OK); if(pin
 if(pinCfg && localStorage.getItem(OK)) buka();
 })();
 </script>
+  <style>
+#fj{overflow-x:auto}
+#fj button{flex:none;white-space:nowrap;padding:9px 12px}
+#dt{padding:10px}
+.xl{width:100%;border-collapse:collapse;font-size:12px}
+.xl th,.xl td{border:1px solid var(--bd);padding:6px 4px;text-align:left;vertical-align:top}
+.xl th{background:var(--soft);font-weight:700}
+.xl tbody tr:nth-child(even){background:var(--soft)}
+.xl .num{text-align:right;white-space:nowrap}
+.xl tfoot td{font-weight:800;background:var(--soft)}
+</style>
+<script>
+r3=function(){
+ const [s,e]=rng(0),a=ymd(s),b=ymd(e);
+ $$('#fj button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==F));
+ const L=ALL().filter(x=>x.d>=a&&x.d<=b&&(F=='all'?(x.j!='i'&&x.j!='a'):x.j==F)).sort((x,y)=>y.d.localeCompare(x.d));
+ const baris=L.slice(0,400).map(x=>`<tr><td style="white-space:nowrap">${dm(pd(x.d))}</td><td style="color:${JN[x.j][1]}">${JN[x.j][0]}</td><td>${esc(x.n)}</td><td>${x.w||'-'}</td><td class="num">${x.v.toLocaleString('id-ID')}</td><td>${x.src?'':`<button class="x" data-id="${x.id}" aria-label="Hapus">×</button>`}</td></tr>`).join('');
+ $('#dt').innerHTML=L.length?`<table class="xl"><thead><tr><th>Tgl</th><th>Kategori</th><th>Keterangan</th><th>Oleh</th><th class="num">Rp</th><th></th></tr></thead><tbody>${baris}</tbody><tfoot><tr><td colspan="4">Total (${L.length} catatan)</td><td class="num">${sum(L.map(x=>x.v)).toLocaleString('id-ID')}</td><td></td></tr></tfoot></table>`:'<p class="mu">Belum ada catatan di periode ini.</p>';
+};
+r3();
+
+const kirim=()=>document.getElementById('sb').click();
+['save','savei','fix'].forEach(id=>document.getElementById(id).addEventListener('click',()=>setTimeout(kirim,300)));
+setInterval(()=>{if(!document.hidden)kirim()},5000);
+</script>
 </body></html>
