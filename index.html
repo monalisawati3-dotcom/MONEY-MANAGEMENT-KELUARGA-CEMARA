@@ -418,4 +418,21 @@ const kirim=()=>document.getElementById('sb').click();
 ['save','savei','fix'].forEach(id=>document.getElementById(id).addEventListener('click',()=>setTimeout(kirim,300)));
 setInterval(()=>{if(!document.hidden)kirim()},5000);
 </script>
+  <style>
+.who button[data-w="I"]{color:#2563eb;background:rgba(37,99,235,.12)}
+.who button[data-w="M"]{color:#db2777;background:rgba(219,39,119,.12)}
+.who button[data-w="I"][aria-pressed=true]{background:#2563eb;color:#fff}
+.who button[data-w="M"][aria-pressed=true]{background:#db2777;color:#fff}
+</style>
+<script>
+(()=>{
+const fr=document.getElementById('mfr');
+const warnai=()=>{
+ const d=fr.contentDocument;
+ if(d&&d.head) d.head.insertAdjacentHTML('beforeend','<style>#w1{color:#60a5fa!important;border-color:#2563eb!important}#w2{color:#f472b6!important;border-color:#db2777!important}#w1.on{background:#2563eb!important;color:#fff!important}#w2.on{background:#db2777!important;color:#fff!important}</style>');
+};
+fr.addEventListener('load',warnai);
+warnai();
+})();
+</script>
 </body></html>
